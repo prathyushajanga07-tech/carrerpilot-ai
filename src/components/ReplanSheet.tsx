@@ -205,7 +205,9 @@ export function ReplanSheet({
                   <span>Replanning remaining tasks...</span>
                 </>
               ) : (
-                <span>Update remaining tasks</span>
+                <span>
+                  {errorMessage ? "Retry update remaining tasks" : "Update remaining tasks"}
+                </span>
               )}
             </button>
           </div>

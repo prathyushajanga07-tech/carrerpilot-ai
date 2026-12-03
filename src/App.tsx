@@ -11,6 +11,7 @@ import {
   type TaskFilter,
   type WeeklyPlanState,
 } from "./types/career";
+import { parseJsonApiResponse } from "./utils/api";
 import { loadSavedPlan, savePlanToStorage } from "./utils/storage";
 
 export default function App() {
@@ -84,14 +85,13 @@ export default function App() {
         }),
       });
 
-      const data = (await response.json()) as {
-        error?: string;
+      const data = await parseJsonApiResponse<{
         weekFocus?: string;
         tasks?: PlanTask[];
-      };
+      }>(response, "Unable to generate weekly checklist.");
 
-      if (!response.ok || !Array.isArray(data.tasks)) {
-        throw new Error(data.error || "Unable to generate weekly checklist.");
+      if (!Array.isArray(data.tasks)) {
+        throw new Error("Unable to generate weekly checklist.");
       }
 
       const nextPlan: WeeklyPlanState = {
@@ -164,14 +164,13 @@ export default function App() {
         }),
       });
 
-      const data = (await response.json()) as {
-        error?: string;
+      const data = await parseJsonApiResponse<{
         changeSummary?: string;
         revisedTasks?: PlanTask[];
-      };
+      }>(response, "Unable to replan your week.");
 
-      if (!response.ok || !Array.isArray(data.revisedTasks)) {
-        throw new Error(data.error || "Unable to replan your week.");
+      if (!Array.isArray(data.revisedTasks)) {
+        throw new Error("Unable to replan your week.");
       }
 
       setPlan({
